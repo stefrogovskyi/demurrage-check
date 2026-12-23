@@ -6,3 +6,5 @@ amplify.local.json
 .env*
 next-env.d.ts
 *.tsbuildinfo
+# ITF Free Font License: fonts may be self-hosted on the site, not redistributed in a public repo
+public/fonts/*.woff2

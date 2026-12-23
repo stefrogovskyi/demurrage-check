@@ -75,4 +75,6 @@ The app name and build settings are in `amplify.jsonc`. Change `name` if you alr
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+The code is MIT. See [LICENSE](LICENSE). The licence does not cover the Navo name or logo (`public/navo.svg`, `app/icon.svg`).
+
+The live app uses the Ranade and Switzer typefaces from [Fontshare](https://www.fontshare.com). Their licence does not allow redistribution, so the files are not in this repository. Without them the app falls back to the system font. To use them, download both and put `Ranade-Variable.woff2` and `Switzer-Variable.woff2` in `public/fonts/`.

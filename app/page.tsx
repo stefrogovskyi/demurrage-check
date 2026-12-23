@@ -213,6 +213,12 @@ export default function Home() {
   return (
     <main>
       <header>
+        <div className="brand">
+          <a href="https://navo24.com" rel="noreferrer">
+            <img src="/navo.svg" alt="Navo" width={100} height={22} />
+          </a>
+          <span>Demurrage Check</span>
+        </div>
         <h1>Check a demurrage or detention invoice before you pay it</h1>
         <p>
           Recalculates the days and the amount, checks US invoices against the FMC billing rules, and drafts the dispute
@@ -418,8 +424,8 @@ export default function Home() {
                   {result.findings.map((f) => (
                     <li key={f.code + f.title} className={f.severity}>
                       <span className="tag">{SEVERITY[f.severity]}</span>
-                      <strong>{f.title}</strong>
-                      <p>{f.detail}</p>
+                      <strong>{keepDates(f.title)}</strong>
+                      <p>{keepDates(f.detail)}</p>
                       {f.citation && <small>{f.citation}</small>}
                     </li>
                   ))}
@@ -478,6 +484,10 @@ export default function Home() {
   );
 }
 
+// Keeps a date such as 2027-03-05 on one line.
+const keepDates = (text: string): ReactNode[] =>
+  text.split(/(\d{4}-\d{2}-\d{2})/).map((part, i) => (i % 2 ? <span className="date" key={i}>{part}</span> : part));
+
 function Field({ label, hint, children }: { label: string; hint?: string; children: ReactNode }) {
   return (
     <label className="field">
@@ -492,7 +502,7 @@ function Stat({ label, value, strong }: { label: string; value: string; strong?:
   return (
     <div className={strong ? "stat strong" : "stat"}>
       <dt>{label}</dt>
-      <dd>{value}</dd>
+      <dd className={/\d/.test(value) ? undefined : "pending"}>{value}</dd>
     </div>
   );
 }

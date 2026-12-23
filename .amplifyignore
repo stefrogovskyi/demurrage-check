@@ -1,0 +1,2 @@
+# Fonts are left out of git but the deployed site needs them
+!public/fonts/*.woff2
