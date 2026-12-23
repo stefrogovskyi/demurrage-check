@@ -2,6 +2,8 @@
 
 Check a demurrage or detention invoice before you pay it.
 
+**Live app:** https://demurrage-check.amplify.app
+
 When a container stays too long at a terminal, or comes back late, the importer or exporter gets a bill for every extra day. Checking that bill means counting free days, applying a tiered rate table and knowing which details the invoice must contain. Demurrage Check does that work and drafts the dispute letter.
 
 Built for the AWS Amplify your Ideas Competition.
